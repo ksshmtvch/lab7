@@ -1,0 +1,110 @@
+<!DOCTYPE html> 
+<html lang="ru"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Художественная студия «Палитра» в Минске — рисование для детей</title>
+  <meta name="description" content="Детская художественная студия «Палитра» в Минске: занятия рисованием для детей от 5 до 14 лет, живопись, акварель, скетчинг и лепка. Пробное занятие бесплатно."> <!-- метатег description: описание сайта для поисковиков -->
+  <meta name="keywords" content="рисование для детей минск, художественная студия, уроки рисования, детская студия рисования, акварель для детей, кружок рисования"> <!-- метатег keywords: ключевые запросы из Яндекс.Вордстата -->
+  <link rel="icon" href="favicon.ico" sizes="any"> <!-- фавикон в формате ICO для всех браузеров -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml"> <!-- фавикон в формате SVG для современных браузеров -->
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png"> <!-- иконка для iPhone/iPad при добавлении на главный экран -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- заранее подключаемся к серверу Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- заранее подключаемся к серверу файлов шрифтов -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap"> <!-- подключаем шрифт Rubik (начертания 400, 500, 700) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"> <!-- подключаем иконочный шрифт Font Awesome с CDN -->
+  <link rel="stylesheet" href="css/style.css"> 
+</head> 
+<body> 
+
+  <header class="header" id="top"> 
+    <div class="container header__inner"> <!-- контейнер шапки: сетка из двух колонок -->
+      <div class="header__text"> <!-- левая колонка: текст шапки -->
+        <a class="logo" href="#top"><i class="fa-solid fa-palette" aria-hidden="true"></i> Палитра</a> <!-- логотип: иконка палитры + название, ведёт наверх -->
+        <h1>Детская художественная студия в&nbsp;Минске</h1> <!-- главный заголовок страницы -->
+        <p>Учим детей 5–14&nbsp;лет рисовать, видеть цвет и&nbsp;не&nbsp;бояться чистого листа.</p> <!-- короткое описание студии -->
+        <a class="btn" href="#contacts"><i class="fa-solid fa-paintbrush" aria-hidden="true"></i> Пробное занятие бесплатно</a> <!-- кнопка-ссылка на контакты для записи на пробное занятие -->
+      </div> 
+      <img class="header__img" src="img/studio.svg" width="560" height="360" alt="Мольберт с пейзажем, палитра и кисть в мастерской"> <!-- правая колонка: большая картинка мастерской -->
+    </div> <!-- конец контейнера шапки -->
+  </header>
+
+  <nav class="nav" aria-label="Главное меню"> <!-- навигация: жёлтая полоса меню -->
+    <div class="container"> <!-- контейнер, чтобы меню было по ширине контента -->
+      <button class="nav__toggle" type="button" aria-label="Открыть меню" aria-expanded="false"> <!-- кнопка «Меню» для телефона (aria-expanded — открыто ли меню) -->
+        <i class="fa-solid fa-bars" aria-hidden="true"></i> Меню <!-- иконка-«бургер» и надпись «Меню» -->
+      </button> <!-- конец кнопки «Меню» -->
+      <ul class="nav__list"> <!-- список пунктов меню -->
+        <li><a href="#about">О студии</a></li> <!-- пункт меню: переход к разделу «О студии» -->
+        <li><a href="#courses">Занятия</a></li> <!-- пункт меню: переход к разделу «Занятия» -->
+        <li><a href="#gallery">Работы учеников</a></li> <!-- пункт меню: переход к галерее работ -->
+        <li><a href="#contacts">Контакты</a></li> <!-- пункт меню: переход к контактам в подвале -->
+      </ul> 
+    </div> 
+  </nav> 
+
+  <main class="container"> 
+    <div class="columns"> <!-- блок из двух колонок текста -->
+      <section id="about"> <!-- первая колонка: раздел «О студии» -->
+        <h2><i class="fa-solid fa-house-chimney" aria-hidden="true"></i> О&nbsp;студии</h2> <!-- заголовок колонки с иконкой домика -->
+        <p>Мы работаем с&nbsp;2016&nbsp;года. Занятия ведут художники-педагоги, а&nbsp;в&nbsp;группе не&nbsp;больше <!-- первый абзац о студии -->
+          восьми детей&nbsp;— каждому хватает внимания.</p> <!-- продолжение абзаца (перенос строки в коде) -->
+        <p>Все материалы выдаём на&nbsp;месте: краски, кисти, бумагу и&nbsp;фартуки. Приходите просто в&nbsp;хорошем <!-- второй абзац: материалы выдаются на месте -->
+          настроении.</p> 
+      </section> 
+      <section id="courses"> 
+        <h2><i class="fa-regular fa-calendar" aria-hidden="true"></i> Занятия</h2> <!-- заголовок колонки с иконкой календаря -->
+        <ul class="list"> 
+          <li><i class="fa-solid fa-droplet" aria-hidden="true"></i> Акварель и&nbsp;гуашь&nbsp;— 5–8&nbsp;лет</li> <!-- занятие: акварель и гуашь, иконка капли -->
+          <li><i class="fa-solid fa-pencil" aria-hidden="true"></i> Рисунок и&nbsp;скетчинг&nbsp;— 9–14&nbsp;лет</li> <!-- занятие: рисунок и скетчинг, иконка карандаша -->
+          <li><i class="fa-solid fa-hand" aria-hidden="true"></i> Лепка из&nbsp;глины&nbsp;— 5–10&nbsp;лет</li> <!-- занятие: лепка из глины, иконка руки -->
+        </ul> 
+        <p class="price">Абонемент на&nbsp;8&nbsp;занятий&nbsp;— 120&nbsp;руб.</p> <!-- цена абонемента -->
+      </section> 
+    </div> 
+
+    <!-- Четыре блока 2×2 -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title"> <!-- раздел галереи, подписан заголовком gallery-title -->
+      <h2 id="gallery-title" class="section-title">Работы наших учеников</h2> <!-- заголовок раздела по центру -->
+      <div class="gallery__grid">
+        <figure class="work"> <!-- первая карточка работы -->
+          <img src="img/work-1.svg" width="400" height="260" alt="Пейзаж с солнцем и зелёными холмами"> <!-- картинка работы с размерами и альтернативным текстом -->
+          <figcaption><strong>«Летний вечер»</strong> Маша, 7&nbsp;лет, гуашь</figcaption> <!-- подпись: название, автор, возраст, техника -->
+        </figure> 
+        <figure class="work"> <!-- вторая карточка работы -->
+          <img src="img/work-2.svg" width="400" height="260" alt="Весёлый красный жук"> <!-- картинка второй работы -->
+          <figcaption><strong>«Жук-весельчак»</strong> Тимур, 6&nbsp;лет, акварель</figcaption> <!-- подпись ко второй работе -->
+        </figure> 
+        <figure class="work"> <!-- третья карточка работы -->
+          <img src="img/work-3.svg" width="400" height="260" alt="Абстракция из квадрата, круга и треугольника"> <!-- картинка третьей работы -->
+          <figcaption><strong>«Геометрия цвета»</strong> Лиза, 11&nbsp;лет, акрил</figcaption> <!-- подпись к третьей работе -->
+        </figure> 
+        <figure class="work"> <!-- четвёртая карточка работы -->
+          <img src="img/work-4.svg" width="400" height="260" alt="Два домика и солнце"> <!-- картинка четвёртой работы -->
+          <figcaption><strong>«Наша улица»</strong> Артём, 9&nbsp;лет, маркеры</figcaption> <!-- подпись к четвёртой работе -->
+        </figure> 
+      </div> 
+    </section> 
+  </main> 
+
+  <footer class="footer" id="contacts"> 
+    <div class="container footer__inner"> 
+      <div> 
+        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Минск, ул. Красная, 18, 2&nbsp;этаж</p>
+        <p><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+375447778899">+375 (44) 777-88-99</a></p> 
+      </div> 
+      <div> 
+        <p><i class="fa-regular fa-clock" aria-hidden="true"></i> Пн–Сб: 10:00–20:00</p> 
+        <p class="social"> 
+          <a href="https://instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a> 
+          <a href="https://t.me/" aria-label="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a> 
+          <a href="https://vk.com/" aria-label="ВКонтакте"><i class="fa-brands fa-vk" aria-hidden="true"></i></a> 
+        </p> 
+      </div> 
+    </div> 
+    <p class="footer__copy">© 2026 Художественная студия «Палитра»</p> 
+  </footer> 
+
+  <script src="js/script.js"></script> 
+</body> 
+</html> 

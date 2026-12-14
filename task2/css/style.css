@@ -1,0 +1,371 @@
+* { /* правило для всех элементов */
+  margin: 0; /* убираем внешние отступы браузера по умолчанию */
+  padding: 0; /* убираем внутренние отступы браузера по умолчанию */
+  box-sizing: border-box; /* размеры считаются вместе с рамкой и отступами */
+}  
+body { /* тело страницы */
+  background: #030303; /* почти чёрный фон, как у кадра Desktop (rgb 3, 3, 3) */
+  overflow-x: auto; /* если окно уже 1440 px — появится горизонтальная прокрутка */
+}  
+.page { /* кадр Desktop */
+  position: relative; /* точка отсчёта координат для всех блоков внутри */
+  width: 1440px; /* ширина кадра по макету */
+  height: 9434px; /* высота кадра по макету */
+  margin: 0 auto; /* кадр по центру окна */
+  overflow: hidden; /* обрезаем всё, что выходит за кадр (как Clip content в Figma) */
+  background: #030303; /* цвет заливки кадра */
+  font-family: "Bodoni Moda", "Times New Roman", serif; /* замена шрифта Nympha Trial */
+  color: #ffffff; /* белый текст по умолчанию */
+}  
+.page img { /* все картинки внутри кадра */
+  display: block; /* картинка как блок, без лишнего зазора снизу */
+  width: 100%; /* картинка растягивается на ширину своего блока */
+  height: 100%; /* и на высоту своего блока */
+  object-fit: cover; /* заполняет блок без искажений (режим Fill в Figma) */
+}  
+
+/* ---------- Размытые фоны (Blurred-IMG) ---------- */
+.blur { /* общий стиль размытых фонов */
+  position: absolute; /* ставим по координатам */
+  width: 1440px; /* ширина 1440 px по макету */
+  background-size: cover; /* картинка закрывает весь прямоугольник */
+  background-position: center; /* картинка по центру */
+}  
+.blur--1 { /* Blurred-IMG-1 */
+  left: 0; /* x = 0 */
+  top: 0; /* y = 0 */
+  height: 1862px; /* высота 1862 px */
+  background-image: linear-gradient(rgba(22, 22, 22, 0.98), rgba(22, 22, 22, 0.98)), linear-gradient(rgba(255, 0, 0, 0.5), rgba(255, 0, 0, 0.5)), url("../img/hero.jpg"); /* слои заливки из макета: фото, красный 50 %, #161616 98 % */
+  filter: blur(250px); /* размытие Foreground blur 500 (в CSS радиус примерно вдвое меньше) */
+}  
+.blur--2 { /* Blurred-IMG-2 */
+  left: -1px; /* x = -1 */
+  top: 1862px; /* y = 1862 */
+  height: 1862px; /* высота 1862 px */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.51), rgba(0, 0, 0, 0.51)), linear-gradient(#232222, #232222), url("../img/slide-1.jpg"); /* слои: фото, #232222, чёрный 51 % */
+  filter: blur(400px); /* размытие Foreground blur 800 */
+}  
+.blur--3 { /* Blurred-IMG-3 */
+  left: -1px; /* x = -1 */
+  top: 5508px; /* y = 5508 */
+  height: 2969px; /* высота 2969 px */
+  background-image: linear-gradient(#101010, #101010), linear-gradient(#110e0e, #110e0e), url("../img/bg-3.jpg"); /* слои: фото, #110e0e, #101010 */
+  filter: blur(400px); /* размытие Foreground blur 800 */
+}  
+
+/* ---------- Блок Next Project ---------- */
+.next { /* Next-Project-Wr */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* x = 0 */
+  top: 8477px; /* y = 8477 */
+  width: 1440px; /* ширина 1440 px */
+  height: 957px; /* высота 957 px */
+  overflow: hidden; /* обрезаем содержимое по рамке блока */
+}  
+.next__grey { /* серый прямоугольник IMG_0750 */
+  position: absolute; /* ставим по координатам */
+  inset: 0; /* растягиваем на весь блок: 1440×957 */
+  background: #8e8e8e; /* серый цвет из макета */
+}  
+.next__bg { /* размытое фото фона */
+  position: absolute; /* ставим по координатам */
+  inset: 0; /* на весь блок (в макете фото 957×1440, повёрнуто на 90°) */
+  background: linear-gradient(rgba(12, 12, 12, 0.92), rgba(12, 12, 12, 0.92)), url("../img/next-bg.jpg") center / cover; /* фото и затемнение #0c0c0c 92 % */
+  filter: blur(300px); /* размытие Foreground blur 600 */
+}  
+.next__wrap { /* Project-Wr */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* x = 0 */
+  top: 181px; /* y = 181 внутри блока */
+  width: 1440px; /* ширина 1440 px */
+  height: 595.6px; /* высота 595.6 px */
+  overflow: hidden; /* обрезаем содержимое по рамке */
+}  
+.card { /* общий стиль наклонённых карточек (Mask Group) */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* смещение задаёт матрица transform ниже */
+  top: 0; /* смещение задаёт матрица transform ниже */
+  overflow: hidden; /* фото обрезается по рамке карточки */
+  transform-origin: 0 0; /* поворот вокруг левого верхнего угла, как в Figma */
+}  
+.card--1 { /* правая карточка */
+  width: 357px; /* ширина 357 px */
+  height: 439.2px; /* высота 439.2 px */
+  transform: matrix(0.9898, -0.1426, 0.1426, 0.9898, 779, 160.9); /* матрица из макета: x=779, y=160.9, поворот -8.2° */
+  opacity: 0.25; /* прозрачность слоя 25 % */
+}  
+.card--2 { /* левая карточка */
+  width: 357px; /* ширина 357 px */
+  height: 439.2px; /* высота 439.2 px */
+  transform: matrix(0.9927, 0.1204, -0.1204, 0.9927, 296.9, 0); /* матрица из макета: x=296.9, y=0, поворот 6.92° */
+  opacity: 0.4; /* прозрачность слоя 40 % */
+}  
+.card--3 { /* центральная карточка */
+  width: 410.5px; /* ширина 410.5 px */
+  height: 505px; /* высота 505 px */
+  transform: matrix(0.9975, -0.0706, 0.0706, 0.9975, 498.4, 61.9); /* матрица из макета: x=498.4, y=61.9, поворот -4.05° */
+}  
+.next__shade { /* Rectangle 13 */
+  position: absolute; /* ставим по координатам */
+  left: 276px; /* x = 276 */
+  top: 209px; /* y = 209 */
+  width: 874px; /* ширина 874 px */
+  height: 219px; /* высота 219 px */
+  background: rgba(0, 0, 0, 0.4); /* чёрный 40 % */
+  filter: blur(87px); /* размытие Foreground blur 174 */
+}  
+.next__title { /* надпись Next Project */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* x = 0 */
+  top: 231px; /* y = 231 */
+  width: 1440px; /* ширина 1440 px */
+  height: 133px; /* высота 133 px */
+  font-size: 154px; /* размер шрифта 154 px */
+  line-height: 1; /* межстрочный интервал 100 % */
+  text-align: center; /* текст по центру */
+  color: #ffffff; /* белый цвет */
+  text-decoration: none; /* убираем подчёркивание ссылки */
+  -webkit-text-stroke: 1px #ffffff; /* белая обводка 1 px, как в макете */
+}  
+
+/* ---------- Три надписи Editorial ---------- */
+.words { /* BG-Texts-2-Wr */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* x = 0 */
+  top: 7178px; /* y = 7178 */
+  width: 1440px; /* ширина 1440 px */
+  height: 858px; /* высота 858 px */
+  overflow: hidden; /* обрезаем по рамке */
+}  
+.words__item { /* одна надпись Editorial */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* x = 0 */
+  width: 1440px; /* ширина 1440 px */
+  height: 258px; /* высота 258 px */
+  font-size: 260px; /* размер шрифта 260 px */
+  line-height: 1; /* межстрочный интервал 100 % */
+  text-align: center; /* текст по центру */
+}  
+.words__item--1 { /* первая надпись */
+  top: 0; /* y = 0 */
+}  
+.words__item--2 { /* вторая надпись */
+  top: 300px; /* y = 300 */
+}  
+.words__item--1, /* первая надпись (и следующий селектор) */
+.words__item--2 { /* вторая надпись: обе только контуром */
+  color: transparent; /* заливки нет */
+  -webkit-text-stroke: 0.8px #8d8d8d; /* серая обводка 0.8 px */
+}  
+.words__item--3 { /* третья надпись */
+  top: 600px; /* y = 600 */
+  color: #ffffff; /* белая заливка */
+  -webkit-text-stroke: 1px #ffffff; /* белая обводка 1 px */
+}  
+
+/* ---------- Наклонённые фото (Slide-In) ---------- */
+.slide { /* Slide-In-Wr */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* смещение задаёт матрица */
+  top: 0; /* смещение задаёт матрица */
+  width: 1529.5px; /* ширина 1529.5 px */
+  height: 1062.1px; /* высота 1062.1 px */
+  overflow: hidden; /* обрезаем по рамке */
+  transform-origin: 0 0; /* поворот вокруг левого верхнего угла */
+  transform: matrix(0.9824, 0.187, -0.187, 0.9824, 544.5, 6902.1); /* матрица из макета: x=544.5, y=6902.1, поворот 10.78° */
+}  
+.slide__img { /* общий стиль фото внутри Slide-In */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* смещение задаёт матрица */
+  top: 0; /* смещение задаёт матрица */
+  width: 540.9px; /* ширина 540.9 px */
+  height: 833.1px; /* высота 833.1 px */
+  overflow: hidden; /* обрезаем фото по рамке */
+  transform-origin: 0 0; /* поворот вокруг левого верхнего угла */
+  outline: 0.68px solid #000000; /* тонкая чёрная обводка маски 0.68 px */
+}  
+.slide__img--1 { /* фото #1-IMG */
+  transform: matrix(0.9976, -0.0685, 0.0685, 0.9976, 0, 230.9); /* x=0, y=230.9, поворот -3.93° */
+}  
+.slide__img--2 { /* фото #2-IMG */
+  transform: matrix(0.9712, -0.2381, 0.2381, 0.9712, 805.8, 128.8); /* x=805.8, y=128.8, поворот -13.78° */
+}  
+
+/* ---------- Фотографии #2 … #7 ---------- */
+.photo { /* общий стиль фото */
+  position: absolute; /* ставим по координатам */
+}  
+.page .photo--2, /* фото #2-IMG (и следующие селекторы) */
+.page .photo--3, /* фото #3-IMG */
+.page .photo--4 { /* фото #4-IMG: у всех трёх размер 1029×707 */
+  width: 1029px; /* ширина 1029 px */
+  height: 707px; /* высота 707 px */
+}  
+.photo--2 { /* фото #2-IMG */
+  left: 87px; /* x = 87 */
+  top: 1716px; /* y = 1716 */
+}  
+.photo--3 { /* фото #3-IMG */
+  left: 325px; /* x = 325 */
+  top: 2623px; /* y = 2623 */
+}  
+.photo--4 { /* фото #4-IMG */
+  left: 87px; /* x = 87 */
+  top: 3530px; /* y = 3530 */
+}  
+.page .photo--5, /* фото #5-IMG (и следующие селекторы) */
+.page .photo--6, /* фото #6-IMG */
+.page .photo--7 { /* фото #7-IMG: у всех трёх размер 575.2×886 */
+  width: 575.2px; /* ширина 575.2 px */
+  height: 886px; /* высота 886 px */
+}  
+.photo--5 { /* фото #5-IMG */
+  left: 777px; /* x = 777 */
+  top: 5402px; /* y = 5402 */
+}  
+.photo--6 { /* фото #6-IMG (в макете кадр 886×575.2 повёрнут на 90°, на экране 575.2×886) */
+  left: 87px; /* x = 87 */
+  top: 5065px; /* y = 5065 */
+}  
+.photo--7 { /* фото #7-IMG */
+  left: 706px; /* x = 706 */
+  top: 6594px; /* y = 6594 */
+}  
+
+/* ---------- Серая надпись BG-Text ---------- */
+.bg-text { /* надпись Editorial между фото */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* x = 0 */
+  top: 2515px; /* y = 2515 */
+  width: 1439px; /* ширина 1439 px */
+  height: 433px; /* высота 433 px */
+  font-size: 220px; /* размер шрифта 220 px */
+  line-height: 1; /* межстрочный интервал 100 % */
+  text-align: center; /* текст по центру */
+  color: #8d8d8d; /* серый цвет */
+}  
+
+/* ---------- Строка авторов (Info-Wr) ---------- */
+.info { /* список авторов */
+  position: absolute; /* ставим по координатам */
+  left: 429px; /* x = 429 */
+  top: 1386px; /* y = 1386 */
+  width: 584px; /* ширина 584 px */
+  height: 56px; /* высота 56 px */
+  list-style: none; /* убираем маркеры списка */
+  color: #d6d0ce; /* светло-бежевый цвет текста */
+}  
+.info__item { /* один автор */
+  position: absolute; /* ставим по координатам */
+  top: 0; /* y = 0 */
+  height: 56px; /* высота 56 px */
+  text-align: center; /* текст по центру */
+}  
+.info__item--1 { /* первый автор */
+  left: 0; /* x = 0 */
+  width: 118px; /* ширина 118 px */
+}  
+.info__item--2 { /* второй автор */
+  left: 205px; /* x = 205 */
+  width: 178px; /* ширина 178 px */
+}  
+.info__item--3 { /* третий автор */
+  left: 471px; /* x = 471 */
+  width: 113px; /* ширина 113 px */
+}  
+.info__role { /* должность */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* от левого края пункта */
+  top: 0; /* y = 0 */
+  width: 100%; /* на всю ширину пункта */
+  height: 19px; /* высота 19 px */
+  font-family: "DM Mono", monospace; /* шрифт DM Mono, как в макете */
+  font-size: 16px; /* размер шрифта 16 px */
+  line-height: 1.214; /* межстрочный интервал 121.4 % */
+  text-transform: uppercase; /* все буквы заглавные */
+  opacity: 0.7; /* прозрачность 70 % */
+  white-space: nowrap; /* без переноса */
+}  
+.info__item--2 .info__role, /* должность второго автора (и следующий селектор) */
+.info__item--3 .info__role { /* должность третьего автора: в макете шрифт SF Pro Display */
+  font-family: -apple-system, "SF Pro Display", "Inter", Arial, sans-serif; /* системный шрифт Apple, иначе Inter */
+}  
+.info__name { /* имя автора */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* от левого края пункта */
+  top: 27px; /* y = 27 */
+  width: 100%; /* на всю ширину пункта */
+  height: 29px; /* высота 29 px */
+  font-size: 24px; /* размер шрифта 24 px */
+  line-height: 1.214; /* межстрочный интервал 121.4 % */
+  white-space: nowrap; /* без переноса */
+}  
+
+/* ---------- Первый экран (Hero-Wr) ---------- */
+.hero { /* Hero-Wr */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* x = 0 */
+  top: 312px; /* y = 312 */
+  width: 1440px; /* ширина 1440 px */
+  height: 981px; /* высота 981 px */
+  overflow: hidden; /* обрезаем по рамке */
+} 
+.page .hero__img { /* главное фото */
+  position: absolute; /* ставим по координатам */
+  left: 87px; /* x = 87 */
+  top: 137px; /* y = 137 */
+  width: 1268px; /* ширина 1268 px */
+  height: 844px; /* высота 844 px */
+} 
+.hero__title { /* заголовок Editorial */
+  position: absolute; /* ставим по координатам */
+  left: 0; /* x = 0 */
+  top: 0; /* y = 0 */
+  width: 1440px; /* ширина 1440 px */
+  height: 332px; /* высота 332 px */
+  font-size: 220px; /* размер шрифта 220 px */
+  font-weight: 400; /* обычное начертание (Regular) */
+  line-height: 1; /* межстрочный интервал 100 % */
+  text-align: center; /* текст по центру */
+  color: #ffffff; /* белый цвет */
+  -webkit-text-stroke: 1px #ffffff; /* белая обводка 1 px */
+} 
+
+.header { /* шапка */
+  position: absolute; /* ставим по координатам */
+  left: 100px; /* x = 100 */
+  top: 53.7px; /* y = 53.7 */
+  width: 1240px; /* ширина 1240 px */
+  height: 23.8px; /* высота 23.8 px */
+} 
+.header__link { /* ссылки ABOUT и CONTACT */
+  position: absolute; /* ставим по координатам */
+  top: 3.3px; /* y = 3.3 */
+  width: 102px; /* ширина 102 px */
+  height: 18px; /* высота 18 px */
+  font-family: -apple-system, "SF Pro Display", "Inter", Arial, sans-serif; /* SF Pro Display, иначе Inter */
+  font-size: 18px; /* размер шрифта 18 px */
+  font-weight: 500; /* начертание Medium */
+  line-height: 1; /* межстрочный интервал 100 % */
+  text-transform: uppercase; /* заглавные буквы */
+  color: #f2f2f2; /* светло-серый цвет */
+  text-decoration: none; /* без подчёркивания */
+} 
+.header__link--left { /* ABOUT */
+  left: 0; /* x = 0 */
+  text-align: left; /* по левому краю */
+} 
+.header__link--right { /* CONTACT */
+  left: 1138px; /* x = 1138 */
+  text-align: right; /* по правому краю */
+} 
+.header__logo { /* логотип */
+  position: absolute; /* ставим по координатам */
+  left: 536.4px; /* x = 536.4 */
+  top: 0; /* y = 0 */
+  width: 170.7px; /* ширина 170.7 px */
+  height: 23.8px; /* высота 23.8 px */
+}
+.page .header__logo img { /* картинка логотипа */
+  object-fit: contain; /* логотип вписывается целиком */
+} 
